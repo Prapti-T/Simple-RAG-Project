@@ -1,0 +1,118 @@
+# -----------------------------
+# Python
+# -----------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+denv/
+ENV/
+
+# Python environment files
+*.env
+.env
+.env.*
+!.env.example
+
+# Byte-compiled / optimized / DLL files
+*.so
+*.dll
+*.dylib
+*.pyd
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Logs
+*.log
+logs/
+debug.log
+
+# -----------------------------
+# Streamlit
+# -----------------------------
+.streamlit/secrets.toml
+.streamlit/config.toml
+.streamlit/cache/
+.streamlit/static/
+
+# -----------------------------
+# OS / IDE
+# -----------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# VSCode / PyCharm
+.vscode/
+.idea/
+*.code-workspace
+
+# -----------------------------
+# Jupyter / Notebook outputs
+# -----------------------------
+.ipynb_checkpoints
+*.ipynb_save
+
+# -----------------------------
+# Data & model files
+# -----------------------------
+# local data / docs / embeddings
+data/
+datasets/
+docs/
+pdfs/
+csvs/
+uploads/
+temp/
+tmp/
+*.pdf
+*.csv
+*.txt
+*.json
+*.db
+*.sqlite3
+
+# Pinecone cache or local indexes (if any)
+*.pinecone/
+pinecone_cache/
+
+# Ollama models (large binary blobs)
+ollama_models/
+models/
+
+# -----------------------------
+# Other
+# -----------------------------
+# Temporary or backup files
+*~
+*.bak
+*.swp
+*.swo
+
+# Reports
+reports/
+notebooks/
