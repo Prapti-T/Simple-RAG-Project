@@ -4,32 +4,34 @@ from langchain_community.document_loaders import WebBaseLoader, CSVLoader, PyPDF
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_ollama.embeddings import OllamaEmbeddings
 from langchain_pinecone import PineconeVectorStore
-import pinecone
+from pinecone import Pinecone, ServerlessSpec  # updated import
 
 # Load environment variables
 load_dotenv()
 
 PINECONE_API_KEY = os.environ["PINECONE_API_KEY"]
-PINECONE_ENV = os.environ.get("PINECONE_ENVIRONMENT", "us-west1-gcp")
 INDEX_NAME = os.environ.get("INDEX_NAME", "chatbot-index")
 CHUNK_SIZE = int(os.environ.get("CHUNK_SIZE", 500))
 CHUNK_OVERLAP = int(os.environ.get("CHUNK_OVERLAP", 100))
 
-# Initialize Pinecone
-pinecone.init(api_key=PINECONE_API_KEY, environment=PINECONE_ENV)
+# Initialize Pinecone client (v4)
+pc = Pinecone(api_key=PINECONE_API_KEY)
 
-# create index if it doesn’t exist (dimension depends on embedding model)
-if INDEX_NAME not in pinecone.list_indexes():
+# Create index if it doesn’t exist
+if INDEX_NAME not in pc.list_indexes().names():
     print(f"Creating Pinecone index '{INDEX_NAME}' ...")
-    pinecone.create_index(name=INDEX_NAME, dimension=1536, metric="cosine")
+    pc.create_index(
+        name=INDEX_NAME,
+        dimension=1024,  # adjusted for Ollama mxbai-embed-large
+        metric="cosine",
+        spec=ServerlessSpec(cloud="aws", region="us-east-1")
+    )
 else:
     print(f"Using existing Pinecone index: '{INDEX_NAME}'")
 
-index = pinecone.Index(INDEX_NAME)
+index = pc.Index(INDEX_NAME)
 
-# -----------------------------------------------------
 # Loaders
-# -----------------------------------------------------
 def load_websites(urls):
     if not urls:
         return []
@@ -68,9 +70,7 @@ def index_documents(documents):
     vectorstore.add_documents(documents)
     print("Successfully indexed documents into Pinecone.")
 
-# Main Script
 if __name__ == "__main__":
-    # 🔧 EDIT HERE: Choose which sources to use
     USE_WIKIPEDIA = True
     USE_PDF = False
     USE_CSV = False
